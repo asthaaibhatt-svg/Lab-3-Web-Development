@@ -1,0 +1,334 @@
+/* -----------------------------------------
+   LAB 3: RESPONSIVE PERSONAL PORTFOLIO
+   Student: Aastha Bhatt
+   ----------------------------------------- */
+
+/* 1. Basic reset and common styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --dark: #172033;
+    --purple: #7557d9;
+    --light-purple: #eeeaff;
+    --white: #ffffff;
+    --text: #444b5c;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #faf9ff;
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+/* 2. HEADER: Flexbox aligns logo and navigation */
+.header {
+    width: 100%;
+    padding: 1rem 8%;
+    background-color: var(--white);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    color: var(--dark);
+    font-size: 1.7rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.logo span,
+.section-title span {
+    color: var(--purple);
+}
+
+.navbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.4rem;
+}
+
+.navbar a {
+    color: var(--dark);
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+}
+
+.navbar a:hover {
+    color: var(--purple);
+}
+
+/* 3. HERO: Flexbox places text and image side by side */
+.hero {
+    min-height: 80vh;
+    padding: 4rem 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 3rem;
+    background: linear-gradient(120deg, #f6f3ff, #ffffff);
+}
+
+.hero-content {
+    flex: 1;
+    animation: fadeIn 1s ease;
+}
+
+.intro {
+    color: var(--purple);
+    font-weight: bold;
+    letter-spacing: 0.2rem;
+}
+
+.hero h1 {
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    line-height: 1.2;
+    margin: 0.5rem 0;
+}
+
+.hero h2 {
+    font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+    margin-bottom: 1rem;
+}
+
+.animated-text {
+    color: var(--purple);
+    animation: colorChange 3s infinite alternate;
+}
+
+.hero-description {
+    max-width: 38rem;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
+    background-color: var(--purple);
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 2rem;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.btn:hover {
+    background-color: var(--dark);
+    transform: translateY(-4px);
+}
+
+.hero-image {
+    flex: 0 0 18rem;
+    width: 18rem;
+    height: 18rem;
+    border-radius: 50%;
+    background-color: var(--light-purple);
+    border: 0.4rem solid var(--white);
+    box-shadow: 0 8px 25px rgba(60, 40, 120, 0.15);
+    overflow: hidden;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.photo-placeholder {
+    width: 100%;
+    height: 100%;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: var(--purple);
+    font-weight: bold;
+}
+
+/* 4. Common section styling */
+.section {
+    padding: 4rem 10%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+}
+
+.about p,
+.contact > p {
+    max-width: 48rem;
+    margin: 0 auto;
+    text-align: center;
+    color: var(--text);
+}
+
+/* 5. SKILLS: CSS Grid creates equal responsive columns */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+}
+
+.skill-card {
+    padding: 1.5rem 1rem;
+    text-align: center;
+    background-color: var(--white);
+    border-radius: 0.8rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    font-weight: bold;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.skill-card:hover {
+    transform: translateY(-6px);
+    background-color: var(--light-purple);
+}
+
+/* 6. PROJECTS: CSS Grid arranges project cards */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+}
+
+.project-card {
+    padding: 1.5rem;
+    background-color: var(--white);
+    border-radius: 0.8rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 24px rgba(60, 40, 120, 0.14);
+}
+
+.project-card h3 {
+    margin-bottom: 0.7rem;
+    color: var(--purple);
+}
+
+.project-card p {
+    color: var(--text);
+    margin-bottom: 1rem;
+}
+
+.project-card span {
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+/* 7. CONTACT and FOOTER */
+.contact {
+    background-color: var(--light-purple);
+}
+
+.contact-line {
+    margin-top: 0.8rem !important;
+}
+
+.contact a {
+    color: var(--purple);
+    font-weight: bold;
+}
+
+.footer {
+    padding: 1.2rem;
+    text-align: center;
+    color: var(--white);
+    background-color: var(--dark);
+}
+
+/* 8. ANIMATIONS */
+@keyframes colorChange {
+    from { color: #7557d9; }
+    to { color: #e05b9b; }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 9. RESPONSIVE DESIGN: Tablet */
+@media (max-width: 900px) {
+    .header {
+        padding: 1rem 5%;
+    }
+
+    .hero {
+        padding: 3rem 6%;
+        gap: 2rem;
+    }
+
+    .section {
+        padding: 3rem 6%;
+    }
+
+    .skills-grid,
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* 10. RESPONSIVE DESIGN: Mobile */
+@media (max-width: 600px) {
+    .header {
+        flex-direction: column;
+        padding: 1rem 4%;
+    }
+
+    .navbar {
+        justify-content: center;
+        gap: 0.8rem;
+    }
+
+    .navbar a {
+        font-size: 0.85rem;
+    }
+
+    /* On mobile, text appears above the profile image */
+    .hero {
+        min-height: auto;
+        flex-direction: column;
+        text-align: center;
+        padding: 3rem 7%;
+    }
+
+    .hero-image {
+        order: 2;
+        width: 14rem;
+        height: 14rem;
+        flex-basis: 14rem;
+    }
+
+    .skills-grid,
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 3rem 7%;
+    }
+}
